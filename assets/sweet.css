@@ -1,0 +1,47 @@
+/* ธีมร้านขนม Sweetville ใช้ร่วมกันทั้ง index.html และ donations.html */
+:root{--stripe:#ff4655;--cream:#fffdf5;--check:rgba(255,160,195,.2)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--check:rgba(255,160,195,.06);--cream:#f7dfe6}}
+body{font-family:'Fredoka','Mali',system-ui,sans-serif;
+ background:linear-gradient(90deg,var(--check) 50%,transparent 50%) 0 0/44px 44px,linear-gradient(var(--check) 50%,transparent 50%) 0 0/44px 44px,var(--bg)}
+h1 b{font-family:'Fredoka','Mali',sans-serif}
+h2{font-size:1.3rem;line-height:1.3;margin:0 0 8px}
+
+/* กันสาดหน้าร้าน */
+.awning{height:50px;filter:drop-shadow(0 3px 0 #2b2125)}
+.awning::before{content:"";display:block;height:100%;
+ background:repeating-linear-gradient(90deg,var(--stripe) 0 40px,var(--cream) 40px 80px);
+ -webkit-mask:linear-gradient(#000 0 0) 0 0/100% 30px no-repeat,radial-gradient(circle at 50% 0,#000 19.5px,transparent 20px) 0 30px/40px 20px repeat-x;
+ mask:linear-gradient(#000 0 0) 0 0/100% 30px no-repeat,radial-gradient(circle at 50% 0,#000 19.5px,transparent 20px) 0 30px/40px 20px repeat-x}
+
+/* การ์ดและสติกเกอร์ */
+.c{position:relative}
+.c.lilac{box-shadow:5px 5px 0 #c9aef0}
+.c.sky{box-shadow:5px 5px 0 #8fdcf0}
+.perch{position:absolute;right:16px;bottom:calc(100% - 12px);width:104px;height:auto;pointer-events:none}
+.c.has-perch{margin-top:88px}
+#fc .perch{width:72px;right:24px}
+#msg,.c>p{text-wrap:pretty}
+.ic{height:1.15em;width:auto;vertical-align:-.2em}
+.trail{display:flex;justify-content:center;align-items:center;gap:14px;margin:4px 0 18px}
+.trail img{height:34px;width:auto}
+.trail img:nth-child(odd){transform:translateY(5px) rotate(-10deg)}
+.trail img:nth-child(even){transform:translateY(-4px) rotate(8deg)}
+
+/* ข้อความผิดพลาด หน้าต่างรอส่ง และหน้าขอบคุณ */
+#er:not(:empty){display:flex;align-items:center;gap:10px;margin:14px 0}
+#er:not(:empty)::before{content:"";flex:none;width:58px;height:48px;background:url(wonbin-oops.webp) center/contain no-repeat}
+#closed{text-align:center;color:var(--ink)}
+#closed img,.mix,.cheer{display:block;margin:0 auto 10px;height:auto}
+#closed img{width:170px}.mix{width:120px;animation:mix 1s ease-in-out infinite}.cheer{width:150px}
+@keyframes mix{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+
+/* ของตกแต่งสองข้าง เฉพาะจอกว้าง */
+.side{display:none}
+@media (min-width:1080px){
+ .side{display:block;position:fixed;z-index:-1;pointer-events:none;height:auto;width:min(250px,calc((100vw - 740px)/2))}
+ .side.a{left:28px;top:96px;transform:rotate(-4deg)}
+ .side.b{left:28px;bottom:32px}
+ .side.d{right:28px;top:110px;transform:rotate(5deg)}
+ .side.e{right:28px;bottom:36px}
+}
+@media (prefers-reduced-motion:reduce){.mix{animation:none}}
