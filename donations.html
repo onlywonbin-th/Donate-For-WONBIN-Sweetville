@@ -11,8 +11,8 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Fredoka','Promp
 h1{font-family:'Lora',Georgia,serif;font-style:italic;font-size:1.9rem;margin:0 0 12px;line-height:1.15}
 h1 b{color:var(--red);font-family:'Fredoka',sans-serif;font-style:normal}
 .tag{display:inline-block;background:var(--yel);color:#2b2125;border:2px solid #2b2125;border-radius:999px;padding:3px 12px;font-weight:600;font-size:.9rem}
-.total{font-size:clamp(2.2rem,12vw,4rem);font-weight:700;line-height:1.15;color:var(--red);margin:4px 0;overflow-wrap:anywhere}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0 16px}
+.total{font-size:clamp(1.9rem,10vw,3.6rem);font-weight:700;line-height:1.15;margin:0;overflow-wrap:anywhere}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 16px}
 .g>div{border:2px solid var(--ink);border-radius:12px;padding:12px;background:var(--lav)}
 .g>div+div{background:var(--sky)}
 .g b{display:block;font-size:1.5rem;line-height:1.3}
@@ -36,25 +36,33 @@ button:disabled{opacity:.75;cursor:wait}
 </style><link rel="icon" type="image/webp" href="assets/cat.webp">
 <link rel="stylesheet" href="assets/sweet.css">
 </head><body>
-<div class="awning"></div>
-<img class=" side a" src="assets/jelly.webp" alt="" loading="lazy">
-<img class=" side b" src="assets/cat-burst.webp" alt="" loading="lazy">
-<img class=" side d" src="assets/tray.webp" alt="" loading="lazy">
-<img class=" side e" src="assets/icecream.webp" alt="" loading="lazy">
-<div class="w">
-<main class="c">
-<div class="hero" aria-hidden="true"><img src="assets/pudding.webp" alt=""><img src="assets/wonbin.webp" alt="" id="face"><img src="assets/strawberry.webp" alt=""></div>
+<main><div class="awning"></div>
+<section class="z pink"><img class="side a" src="assets/jelly.webp" alt="" loading="lazy"><img class="side d" src="assets/tray.webp" alt="" loading="lazy"><div class="w">
+
+<div class="c">
+<div class="hero" aria-hidden="true"><img src="assets/confetti.webp" alt=""><img src="assets/wonbin.webp" alt="" id="face"><img src="assets/strawberry.webp" alt=""></div>
 <h1>Donate For <b>WONBIN</b> Sweetville</h1>
 <span class="tag">★ ยอดโดเนทรวมตอนนี้ ★</span>
-<div aria-live="polite"><div class="total" id="total">…</div><p id="msg"></p></div>
-<div id="goals"></div>
-<div class="g"><div><img class=" ck" src="assets/flower.webp" alt=""><b id="count">…</b>รายการโดเนท</div><div><img class=" ck" src="assets/star-pink.webp" alt=""><b id="left">…</b><span id="leftLabel">วันก่อนปิดรับ</span></div></div>
+<div aria-live="polite"><div class="burst"><div class="total pop" id="total">…</div></div><p id="msg"></p></div>
+</div>
+</div></section>
+<section class="z sky after-pink"><img class="side a sm" src="assets/strawberry.webp" alt="" loading="lazy"><img class="side d" src="assets/icecream.webp" alt="" loading="lazy"><div class="w">
+<div class="scene" aria-hidden="true"><img class="m bob" src="assets/cat-mix.webp" alt=""><img src="assets/star-pink.webp" alt=""><img src="assets/strawberry.webp" alt=""><img class="m bob late" src="assets/chick.webp" alt=""></div>
+<div class="c"><h2>ความคืบหน้า</h2><div id="goals"></div></div>
+</div></section>
+<section class="z lilac after-sky"><img class="side a" src="assets/cat-burst.webp" alt="" loading="lazy"><img class="side d sm" src="assets/flower.webp" alt="" loading="lazy"><div class="w">
+<div class="scene" aria-hidden="true"><img class="l bob" src="assets/jelly.webp" alt=""><img src="assets/star-yellow.webp" alt=""><img src="assets/flower.webp" alt=""><img class="l" src="assets/icecream.webp" alt=""></div>
+<div class="c">
+<div class="g"><div><img class="ck" src="assets/flower.webp" alt=""><b id="count">…</b>รายการโดเนท</div><div><img class="ck" src="assets/star-pink.webp" alt=""><b id="left">…</b><span id="leftLabel">วันก่อนปิดรับ</span></div></div>
 <small id="upd"></small>
 <small>ยอดอาจมีการปรับหลังตรวจสอบสลิปนะคะ</small>
 <div class="row"><a class="btn" id="give" href="index.html">ร่วมโดเนท 💌</a><button id="re">รีเฟรชยอด</button></div>
+</div>
+</div></section>
+<section class="z yel after-lilac"><div class="w">
+<div class="scene" aria-hidden="true"><img src="assets/star-lilac.webp" alt=""><img src="assets/strawberry.webp" alt=""><img class="m" src="assets/cat.webp" alt=""><img src="assets/star-green.webp" alt=""><img src="assets/pudding.webp" alt=""></div>
+<p class="ft">#25thWONBINSweetville · @ONLYWONBIN_TH</p></div></section>
 </main>
-<div class="trail" aria-hidden="true"><img src="assets/star-lilac.webp" alt=""><img src="assets/star-green.webp" alt=""><img src="assets/strawberry.webp" alt=""><img src="assets/star-yellow.webp" alt=""><img src="assets/star-sky.webp" alt=""></div>
-<p class="ft">#25thWONBINSweetville · @ONLYWONBIN_TH</p></div>
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbz_SwtHk1kldsRcztgwh78zjde2NInlfHqAT2TMzmefDWXqWHnbrKTq260ilXirYt8I/exec"; /* URL เดียวกับใน index.html ถ้าเปลี่ยนต้องแก้ทั้งสองไฟล์ */
 const END=new Date("2027-01-24T23:59:00+07:00"),$=i=>document.getElementById(i);
