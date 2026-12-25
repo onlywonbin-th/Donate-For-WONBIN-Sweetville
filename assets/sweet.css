@@ -83,6 +83,12 @@ h2{font-size:1.3rem;line-height:1.3;margin:0 0 8px}
 
 .quick{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600}
 
+.no{display:inline-grid;place-items:center;width:1.5em;height:1.5em;margin-right:.4em;border-radius:50%;background:var(--red);color:#fff;font-style:normal;font-size:.85em}
+.bank.slim{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 12px;padding:8px 12px}
+.bank.slim b{font-size:1.4rem;line-height:1.3}.bank.slim span:first-child{width:100%;font-size:.72rem;letter-spacing:.06em}
+.note{margin:4px 0 10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);gap:8px}
+
 /* โหมดทีละขั้น */
 .steps #stepper{display:block;position:relative;z-index:1;height:var(--st);background:var(--card);margin-top:calc(-1*var(--aw));padding-top:var(--aw);box-sizing:content-box;border-bottom:2.5px solid var(--ink)}
 .steps .bar2{display:flex}.steps.finished .bar2{display:none}
@@ -106,7 +112,7 @@ h2{font-size:1.3rem;line-height:1.3;margin:0 0 8px}
  .steps #project .c{display:grid;grid-template-columns:minmax(0,270px) 1fr;column-gap:20px;align-content:center;align-items:center}
  .steps #project .p{grid-row:1/span 5;margin:0;width:100%}
  .steps #project .c>:not(.p){margin:6px 0}
- .steps #form .c{padding:12px 18px}.steps #form .scene{display:none}
+ .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}.steps #form .c{padding:12px 18px}.steps #form h2{font-size:1.15rem;margin-bottom:5px}.steps #form .scene{display:none}
  .steps #form label{margin-top:8px}.steps #form input{padding-top:7px;padding-bottom:7px}
  .steps #form .err{margin:4px 0 0;min-height:0}.steps #form .row{margin:0}
  .steps #goal .scene{width:80%;margin-left:auto;margin-right:auto}.steps #goal .scene img{max-width:84px}
@@ -125,8 +131,8 @@ h2{font-size:1.3rem;line-height:1.3;margin:0 0 8px}
  .quick{font-size:.88rem;justify-content:space-between}
  #goal .scene img{max-width:60px}#goal .scene{padding-top:4px}#goal .c{padding:12px 14px}
  #form .scene{display:none}
- #form .c{padding:10px 14px 12px}#form h2{font-size:1.15rem;margin:0}
- #form label{margin:6px 0 2px;line-height:1.4;font-size:.92rem}#form small{margin-bottom:2px;font-size:.76rem;line-height:1.4}
+ #form .c{padding:8px 14px 10px}#form h2{font-size:1.02rem;margin:0 0 3px}#form .bank.slim{padding:3px 10px 4px}#form .bank.slim b{font-size:1.25rem}#form .bank.slim span{font-size:.84rem}#form .bank.slim span:first-child{font-size:.66rem;line-height:1.3}#form .note{margin:2px 0 5px;font-size:.7rem}#form .two label{white-space:nowrap}#form #dt{padding-left:6px;padding-right:4px}
+ #form label{margin:4px 0 1px;line-height:1.35;font-size:.9rem}#form small{margin-bottom:2px;font-size:.76rem;line-height:1.4}
  #form input{padding-top:5px;padding-bottom:5px}#form .err{margin:4px 0 0;min-height:0}#form #fc .row{margin:0}
  #er:not(:empty){margin:6px 0 0}#form #er:not(:empty)::before{width:40px;height:33px}
 
@@ -164,5 +170,5 @@ h2{font-size:1.3rem;line-height:1.3;margin:0 0 8px}
  .total-page .z:nth-of-type(3){flex:1;padding-bottom:0}
  .total-page .z:first-of-type .c{grid-template-columns:66px minmax(0,1fr)}
 }
-@media (max-width:359px){.total-page h1{white-space:normal;font-size:1.05rem}.total-page .ck{height:26px}.total-page .g>div{font-size:.7rem}#stepper li>*{font-size:.62rem}.bar2 .btn{font-size:.85rem;padding:6px 10px}}
+@media (max-width:359px){.two{grid-template-columns:1fr;gap:0}.total-page h1{white-space:normal;font-size:1.05rem}.total-page .ck{height:26px}.total-page .g>div{font-size:.7rem}#stepper li>*{font-size:.62rem}.bar2 .btn{font-size:.85rem;padding:6px 10px}}
 @media (prefers-reduced-motion:reduce){.steps .z.on .w{animation:none}}
