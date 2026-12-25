@@ -63,7 +63,7 @@ button:disabled{opacity:.75;cursor:wait}
 <div class="scene" aria-hidden="true"><img src="assets/star-lilac.webp" alt=""><img src="assets/strawberry.webp" alt=""><img class="m" src="assets/cat.webp" alt=""><img src="assets/star-green.webp" alt=""><img src="assets/pudding.webp" alt=""></div>
 <p class="ft">#25thWONBINSweetville · @ONLYWONBIN_TH</p></div></section>
 </main>
-<nav class="tabbar" aria-label="เมนู"><a href="index.html#project"><img src="assets/strawberry.webp" alt="">โปรเจกต์</a><a href="index.html#goal"><img src="assets/star-yellow.webp" alt="">เป้าหมาย</a><a href="index.html#bank"><img src="assets/cat.webp" alt="">โอนเงิน</a><a href="index.html#form"><img src="assets/chick.webp" alt="">แจ้งโดเนท</a><a href="donations.html" aria-current="page"><img src="assets/flower.webp" alt="">ยอดรวม</a></nav>
+<nav class="bar2"><a class="btn back" href="index.html">← หน้าแรก</a><a class="btn" id="give2" href="index.html#bank">ร่วมโดเนท 💌</a></nav>
 
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbz_SwtHk1kldsRcztgwh78zjde2NInlfHqAT2TMzmefDWXqWHnbrKTq260ilXirYt8I/exec"; /* URL เดียวกับใน index.html ถ้าเปลี่ยนต้องแก้ทั้งสองไฟล์ */
@@ -83,7 +83,7 @@ function goals(t){
 goals(null);
 function countdown(){
  const ms=END-Date.now();
- if(ms<=0){$("left").textContent="ปิดรับแล้ว";$("leftLabel").textContent="ขอบคุณทุกคนนะคะ 💗";$("give").style.display="none";return}
+ if(ms<=0){$("left").textContent="ปิดรับแล้ว";$("leftLabel").textContent="ขอบคุณทุกคนนะคะ 💗";$("give").style.display=$("give2").style.display="none";return}
  const h=Math.ceil(ms/36e5);
  if(h>=24)$("left").textContent=Math.floor(ms/864e5);
  else{$("left").textContent=h;$("leftLabel").textContent="ชั่วโมงก่อนปิดรับ"}
