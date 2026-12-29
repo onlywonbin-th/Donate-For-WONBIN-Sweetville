@@ -71,7 +71,7 @@ button:disabled{opacity:.75;cursor:wait}
 <div class="g"><div><img class="ck" src="assets/flower.webp" alt=""><b id="count">…</b>รายการโดเนท</div><div><img class="ck" src="assets/star-pink.webp" alt=""><b id="left">…</b><span id="leftLabel">วันก่อนปิดรับ</span></div></div>
 <small id="upd"></small>
 <small>ยอดอาจมีการปรับหลังตรวจสอบสลิปนะคะ</small>
-<div class="row"><a class="btn" id="give" href="index.html#form">ร่วมโดเนท 💌</a><a class="btn" id="don" href="donor.html" style="background:#fbf29a;color:#2b2125">ผู้โดเนท/โหวต 🎀</a><button id="re">รีเฟรชยอด</button></div>
+<div class="row"><a class="btn" id="give" href="index.html#form">ร่วมโดเนท 💌</a><a class="btn" id="don" href="donor.html" style="display:none;background:#fbf29a;color:#2b2125">ผู้โดเนท/โหวต 🎀</a><button id="re">รีเฟรชยอด</button></div>
 </div>
 </div></section>
 <section class="foot z yel after-lilac"><div class="w">
@@ -98,7 +98,7 @@ function goals(t){
 goals(null);
 function countdown(){
  const ms=END-Date.now();
- if(ms<=0){$("left").textContent="ปิดรับแล้ว";$("leftLabel").textContent="ขอบคุณทุกคนนะคะ 💗";$("give").style.display=$("give2").style.display="none";return}
+ if(ms<=0){$("left").textContent="ปิดรับแล้ว";$("leftLabel").textContent="ขอบคุณทุกคนนะคะ 💗";$("give").style.display=$("give2").style.display="none";$("don").style.display="";return}
  const h=Math.ceil(ms/36e5);
  if(h>=24)$("left").textContent=Math.floor(ms/864e5);
  else{$("left").textContent=h;$("leftLabel").textContent="ชั่วโมงก่อนปิดรับ"}

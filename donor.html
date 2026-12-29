@@ -42,6 +42,7 @@ label{display:block;font-weight:600;margin:0 0 4px}
 .st{min-height:1.5em;margin:8px 0 0!important;font-weight:600}
 #bk,#nx{min-width:0}.bar2 button.btn{color:#fff;background:var(--red)}.bar2 button.back{background:#cdf3ff;color:#2b2125}
 .bar2 button:disabled{opacity:.75}
+.locked .live,html:not(.locked) .wait{display:none}
 </style><link rel="icon" type="image/webp" href="assets/cat.webp">
 <link rel="stylesheet" href="assets/sweet.css">
 </head><body>
@@ -52,9 +53,10 @@ label{display:block;font-weight:600;margin:0 0 4px}
 <div class="scene" aria-hidden="true"><img class="m bob" src="assets/cat-mix.webp" alt=""><img src="assets/star-pink.webp" alt=""><img src="assets/strawberry.webp" alt=""><img class="m bob late" src="assets/chick.webp" alt=""></div>
 <div class="c"><h1>สำหรับผู้โดเนท</h1>
 <p>รับใบประกาศขอบคุณ และโหวตผลงานที่จะขึ้นป้ายวันเกิดวอนบิน 💗</p>
-<form id="f" novalidate><label for="em">อีเมลที่ใช้ตอนแจ้งโดเนท</label><input id="em" type="email" autocomplete="email" placeholder="you@gmail.com">
+<div class="wait"><span class="tag">★ เปิดหลังปิดรับโดเนท ★</span><p style="margin:10px 0 0"><b>24 มกราคม 2027 เวลา 23.59 น.</b><br>แล้วกลับมาเจอกันนะคะ 🎀</p></div>
+<div class="live"><form id="f" novalidate><label for="em">อีเมลที่ใช้ตอนแจ้งโดเนท</label><input id="em" type="email" autocomplete="email" placeholder="you@gmail.com">
 <div class="err" id="er" role="alert"></div></form>
-<p style="margin:12px 0 0"><small>ยังไม่ได้โดเนท? <a href="index.html#form" style="color:var(--red)">ร่วมโดเนทที่นี่</a> · มีปัญหาติดต่อ <a href="https://twitter.com/ONLYWONBIN_TH" target="_blank" rel="noopener" style="color:var(--red)">@ONLYWONBIN_TH</a></small></p></div>
+<p style="margin:12px 0 0"><small>ยังไม่ได้โดเนท? <a href="index.html#form" style="color:var(--red)">ร่วมโดเนทที่นี่</a> · มีปัญหาติดต่อ <a href="https://twitter.com/ONLYWONBIN_TH" target="_blank" rel="noopener" style="color:var(--red)">@ONLYWONBIN_TH</a></small></p></div></div>
 </div></section>
 <section id="cert" class="z sky"><img class="side a" src="assets/cat-burst.webp" alt=""><img class="side d" src="assets/wonbin.webp" alt=""><div class="w">
 <div class="c"><h2>ขอบคุณที่ร่วมโดเนทนะคะ 🎀</h2>
@@ -67,6 +69,8 @@ label{display:block;font-weight:600;margin:0 0 4px}
 <script src="assets/vote-config.js"></script>
 <script>
 const SHEET_URL="https://script.google.com/macros/s/AKfycbz_SwtHk1kldsRcztgwh78zjde2NInlfHqAT2TMzmefDWXqWHnbrKTq260ilXirYt8I/exec"; /* URL เดียวกับใน index.html และ donations.html */
+const OPEN=new Date("2027-01-24T23:59:00+07:00"); /* หน้านี้เปิดหลังปิดรับโดเนท ดูตัวอย่างก่อนได้ที่ donor.html?preview */
+const locked=()=>Date.now()<OPEN&&!new URLSearchParams(location.search).has("preview");
 const $=i=>document.getElementById(i),wait=ms=>new Promise(r=>setTimeout(r,ms));
 let email="",votes={},at=0,blob=null,busy=false;
 const pick={};
@@ -118,7 +122,7 @@ async function api(q){
  return d;
 }
 async function check(){
- if(busy)return;
+ if(busy||locked())return;
  const v=$("em").value.trim().toLowerCase(),nx=$("nx");$("er").textContent="";
  if(!/^\S+@\S+\.\S+$/.test(v))return $("er").textContent="กรุณากรอกอีเมลให้ถูกต้องค่ะ";
  busy=nx.disabled=true;nx.textContent="กำลังเช็ก...";
@@ -139,7 +143,7 @@ async function vote(b){
  busy=false;draw1(b);
 }
 $("f").onsubmit=e=>{e.preventDefault();check()};
-$("nx").onclick=()=>{if(at===0)check();else if(at===steps.length-1)location.href="donations.html";else go(at+1)};
+$("nx").onclick=()=>{if(locked())location.href="donations.html";else if(at===0)check();else if(at===steps.length-1)location.href="donations.html";else go(at+1)};
 $("bk").onclick=()=>{if(at)go(at-1);else location.href="index.html"};
 
 /* ใบประกาศขอบคุณ */
@@ -173,5 +177,6 @@ async function certificate(name){
  blob=await new Promise(r=>c.toBlob(r,"image/png"));
 }
 $("sv").onclick=()=>{if(!blob)return;const u=URL.createObjectURL(blob),a=el("a");a.href=u;a.download="WONBIN-Sweetville-thank-you.png";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)};
-go(0);
+function gate(){const l=locked();if(l===document.documentElement.classList.contains("locked"))return;document.documentElement.classList.toggle("locked",l);go(0);if(l)$("nx").textContent="ดูยอดโดเนทรวม 🍓"}
+go(0);gate();setInterval(gate,30000);
 </script></body></html>
