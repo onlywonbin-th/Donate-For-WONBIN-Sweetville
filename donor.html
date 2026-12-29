@@ -61,7 +61,6 @@ label{display:block;font-weight:600;margin:0 0 4px}
 .wrapped #gift{display:flex}.wrapped #cv,.wrapped #sv{display:none}
 #cert:not(.wrapped) #cv{animation:ta .8s cubic-bezier(.2,1.6,.4,1)}
 @keyframes ta{from{scale:.2;rotate:-25deg;opacity:0}}
-#cv{transition:transform .15s}
 .opts{margin-top:16px}.opts button{position:relative;white-space:nowrap}
 .opts img{position:absolute;left:-7px;top:-13px;height:28px;width:auto}
 .opts button:hover img,.opts [aria-pressed=true] img{animation:jig .6s ease-in-out infinite}
@@ -190,8 +189,6 @@ $("gift").onclick=()=>{
  else{$("cert").classList.remove("wrapped");burst(x,y,44,320);$("sv").focus({preventScroll:true})}
 };
 if(!calm){
- $("cv").onpointermove=e=>{const r=$("cv").getBoundingClientRect();$("cv").style.transform=`perspective(700px) rotateY(${((e.clientX-r.left)/r.width-.5)*16}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*12}deg)`};
- $("cv").onpointerleave=()=>$("cv").style.transform="";
  let got=0;
  for(let i=0;i<9;i++){
   const s=pic(candy[i%candy.length]),t=11+Math.random()*9;
