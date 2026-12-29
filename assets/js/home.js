@@ -84,7 +84,7 @@ function findFormError({ email, account, amount, donatedAt, proof }) {
   return "";
 }
 
-/* no-cors อ่านคำตอบไม่ได้ จึงไม่รู้ว่าชีตบันทึกสำเร็จหรือไม่ */
+/* throw เมื่อส่งไม่ถึง แต่ no-cors อ่านคำตอบไม่ได้ จึงไม่รู้ถ้าฝั่งชีตบันทึกพลาด */
 async function sendDonation(form, proofData) {
   const body = JSON.stringify({
     timestamp: new Date().toISOString(),
@@ -95,16 +95,12 @@ async function sendDonation(form, proofData) {
     proof_name: form.proof ? form.proof.name : "",
     proof_data: proofData,
   });
-  try {
-    await fetch(SHEET_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain" },
-      body,
-    });
-  } catch (error) {
-    console.error(error);
-  }
+  await fetch(SHEET_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain" },
+    body,
+  });
 }
 
 function showError(message) {
@@ -132,7 +128,11 @@ async function submitDonation() {
 
     $("dg").style.display = "flex";
     const minimumDelay = wait(MIN_SENDING_MS);
-    await sendDonation(form, proofData);
+    try {
+      await sendDonation(form, proofData);
+    } catch {
+      return showError("ส่งข้อมูลไม่สำเร็จ เช็กอินเทอร์เน็ตแล้วกดส่งอีกครั้งนะคะ ข้อมูลที่กรอกยังอยู่ค่ะ");
+    }
     const name = form.account === "-" ? ANONYMOUS_NAME : form.account;
     const date = new Date(form.donatedAt).toLocaleDateString("en-GB", {
       day: "numeric",
