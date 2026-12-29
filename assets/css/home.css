@@ -1,0 +1,397 @@
+html,
+body {
+  width: 100%;
+  overflow-x: clip;
+}
+h1 {
+  margin-bottom: 4px;
+}
+.c {
+  text-align: left;
+}
+.p {
+  width: 100%;
+  border-radius: 12px;
+  border: 2px solid var(--ink);
+  display: block;
+  margin-bottom: 12px;
+}
+.ic {
+  height: 1.15em;
+  width: auto;
+  vertical-align: -0.2em;
+}
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  font-weight: 600;
+}
+.quick .magic {
+  flex: 1 1 100%;
+}
+.contact {
+  margin: 0;
+}
+#project small {
+  margin: 0;
+}
+label {
+  margin: 14px 0 4px;
+}
+label i {
+  color: var(--red);
+}
+small {
+  margin-bottom: 4px;
+}
+input {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+input[type="datetime-local"] {
+  font-size: 16px;
+  padding: 10px 8px;
+  -webkit-appearance: none;
+  appearance: none;
+}
+input[type="file"] {
+  font-size: 14px;
+  padding: 8px;
+}
+button.alt {
+  background: var(--sky);
+  color: #2b2125;
+}
+.err {
+  color: var(--red);
+  font-weight: 600;
+  margin: 8px 0 0;
+}
+#er:not(:empty) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#er:not(:empty)::before {
+  content: "";
+  flex: none;
+  width: 58px;
+  height: 48px;
+  background: url(../wonbin-oops.webp) center/contain no-repeat;
+}
+#pv {
+  display: none;
+  max-width: 200px;
+  margin-top: 8px;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+}
+#closed {
+  text-align: center;
+  color: var(--ink);
+}
+#closed > img,
+.mix,
+.cheer {
+  display: block;
+  margin: 0 auto 10px;
+  height: auto;
+}
+#closed > img {
+  width: 170px;
+}
+.mix {
+  width: 120px;
+  animation: mix 1s ease-in-out infinite;
+}
+.cheer {
+  width: 150px;
+}
+#closed .magic {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 14px auto 0;
+}
+@keyframes mix {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+.no {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-style: normal;
+  font-size: 0.85em;
+}
+.bank {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 12px;
+  padding: 8px 12px;
+  background: var(--lav);
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+}
+.bank b {
+  font-size: 1.4rem;
+  line-height: 1.3;
+  letter-spacing: 0.5px;
+}
+.bank span:first-child {
+  width: 100%;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+}
+.note {
+  margin: 4px 0 10px;
+}
+.two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.15fr);
+  gap: 8px;
+}
+#res {
+  display: none;
+  text-align: center;
+  padding: 12px 16px;
+}
+#res .cheer {
+  width: 72px;
+  margin-bottom: 2px;
+}
+#res h1 {
+  font-size: 1.25rem;
+}
+#res p {
+  margin: 4px 0 8px;
+  font-size: 0.9rem;
+}
+#res canvas {
+  max-width: 100%;
+  max-height: max(220px, calc(100svh - 420px));
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+}
+#res .row {
+  gap: 8px;
+  margin-top: 12px;
+}
+#res .row > * {
+  padding: 7px 14px;
+  font-size: 0.88rem;
+}
+#dg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(43, 33, 37, 0.55);
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+#dg > div {
+  background: var(--card);
+  border: 2.5px solid var(--ink);
+  border-radius: 18px;
+  padding: 26px 30px;
+  text-align: center;
+  box-shadow: 5px 5px 0 var(--red);
+  max-width: 320px;
+}
+#dg small {
+  margin: 6px 0 0;
+}
+#project .p,
+#goal .p {
+  width: auto;
+  max-width: 100%;
+  margin: 0 auto 10px;
+}
+#goal .p {
+  margin-top: 8px;
+  max-height: max(240px, calc(100svh - 424px));
+}
+@media (min-width: 700px) {
+  #res .row {
+    margin-top: 0;
+  }
+  #project .c {
+    display: grid;
+    grid-template-columns: minmax(0, 270px) 1fr;
+    column-gap: 20px;
+    align-content: center;
+    align-items: center;
+  }
+  #project .p {
+    grid-row: 1 / span 5;
+    margin: 0;
+    width: 100%;
+  }
+  #project .c > :not(.p) {
+    margin: 6px 0;
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    align-items: end;
+  }
+  #form .c {
+    padding: 12px 18px;
+  }
+  #form h2 {
+    font-size: 1.15rem;
+    margin-bottom: 5px;
+  }
+  #form .scene {
+    display: none;
+  }
+  #form label {
+    margin-top: 8px;
+  }
+  #form input {
+    padding-top: 7px;
+    padding-bottom: 7px;
+  }
+  #form .err {
+    margin: 4px 0 0;
+  }
+  #goal .scene {
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  #goal .scene img {
+    max-width: 84px;
+  }
+}
+@media (max-width: 480px) {
+  .w {
+    padding: 12px;
+  }
+  .c {
+    padding: 14px;
+  }
+}
+@media (max-width: 699px) {
+  #project .p {
+    max-height: max(150px, calc(100svh - 520px));
+  }
+  #goal .p {
+    max-height: max(240px, calc(100svh - 390px));
+  }
+  #project h1 {
+    font-size: 1.4rem;
+  }
+  #project h1 .ic {
+    display: none;
+  }
+  #project p {
+    margin: 6px 0;
+  }
+  #project .tag {
+    font-size: 0.74rem;
+    padding: 2px 10px;
+  }
+  #project .c {
+    padding: 12px 14px;
+  }
+  .quick {
+    font-size: 0.88rem;
+    justify-content: space-between;
+  }
+  #goal .scene img {
+    max-width: 60px;
+  }
+  #goal .scene {
+    padding-top: 4px;
+  }
+  #goal .c {
+    padding: 12px 14px;
+  }
+  #form .scene {
+    display: none;
+  }
+  #form .c {
+    padding: 8px 14px 10px;
+  }
+  #form h2 {
+    font-size: 1.02rem;
+    margin: 0 0 3px;
+  }
+  #form .bank {
+    padding: 3px 10px 4px;
+  }
+  #form .bank b {
+    font-size: 1.25rem;
+  }
+  #form .bank span {
+    font-size: 0.84rem;
+  }
+  #form .bank span:first-child {
+    font-size: 0.66rem;
+    line-height: 1.3;
+  }
+  #form .note {
+    margin: 2px 0 5px;
+    font-size: 0.7rem;
+  }
+  #form .two label {
+    white-space: nowrap;
+  }
+  #form #dt {
+    padding-left: 6px;
+    padding-right: 4px;
+  }
+  #form label {
+    margin: 4px 0 1px;
+    line-height: 1.35;
+    font-size: 0.9rem;
+  }
+  #form small {
+    margin-bottom: 2px;
+    font-size: 0.76rem;
+    line-height: 1.4;
+  }
+  #form input {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  #form .err {
+    margin: 4px 0 0;
+  }
+  #er:not(:empty) {
+    margin: 6px 0 0;
+  }
+  #form #er:not(:empty)::before {
+    width: 40px;
+    height: 33px;
+  }
+}
+@media (max-width: 359px) {
+  .two {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mix {
+    animation: none;
+  }
+}
