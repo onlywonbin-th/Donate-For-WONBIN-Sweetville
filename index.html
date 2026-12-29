@@ -64,7 +64,6 @@ body {
   min-width: 0;
 }
 
-/* ป้องกัน input ทุกประเภทล้นกรอบ */
 input {
   display: block;
   width: 100%;
@@ -72,7 +71,6 @@ input {
   min-width: 0;
 }
 
-/* แก้ช่องวัน-เวลา บน iPhone */
 input[type="datetime-local"] {
   width: 100%;
   min-width: 0;
@@ -84,7 +82,6 @@ input[type="datetime-local"] {
   appearance: none;
 }
 
-/* แก้ช่องอัปโหลดไฟล์ */
 input[type="file"] {
   width: 100%;
   min-width: 0;
@@ -93,7 +90,6 @@ input[type="file"] {
   padding: 8px;
 }
 
-/* ปรับระยะขอบบนมือถือ */
 @media (max-width: 480px) {
   .w {
     padding: 12px;
@@ -119,7 +115,7 @@ input[type="file"] {
 <p><span class="tag">★ ระยะเวลาการโดเนท : วันนี้ - 24 มกราคม 2027 เวลา 23.59 น. ★</span></p>
 <p>มาช่วยกันทำให้วันเกิดปีที่ 25 ของวอนบิน เป็นวันที่แสนพิเศษเหมือนที่พวกเราทำมาโดยตลอดกันค่ะ ! 💗</p>
 <p><small style="margin:0">PS. การโหวต Artwork ในโปรเจกต์ จะให้โหวตได้เฉพาะผู้โดเนทเท่านั้นนะคะ</small></p>
-<p class="quick"><a href="donations.html">ดูยอดโดเนทรวม 🍓</a><a href="#form">ไปโดเนทเลย 💌</a></p>
+<p class="quick"><a href="donations.html">ดูยอดรวม 🍓</a><a id="qd" href="#form">โดเนทเลย 💌</a><a class="magic after" style="display:none" href="donor.html"><img src="assets/cat-mix.webp" alt=""><span>สำหรับผู้โดเนท <b>(โหวตผลงาน)</b></span><img src="assets/star-pink.webp" alt=""></a></p>
 </div>
 </div></section>
 <section id="goal" class="z sky after-pink"><img class="side a" src="assets/cat-mix.webp" alt="" loading="lazy"><img class="side d" src="assets/wonbin.webp" alt="" loading="lazy"><div class="w">
@@ -130,7 +126,7 @@ input[type="file"] {
 </div></section>
 <section id="form" class="z yel after-sky"><img class="side a hi" src="assets/tray.webp" alt="" loading="lazy"><img class="side a lo" src="assets/wonbin-oops.webp" alt="" loading="lazy"><img class="side d hi" src="assets/cat-burst.webp" alt="" loading="lazy"><img class="side d lo" src="assets/jelly.webp" alt="" loading="lazy"><div class="w">
 <div class="scene" aria-hidden="true"><img class="m bob" src="assets/cat-mix.webp" alt=""><img src="assets/star-sky.webp" alt=""><img src="assets/confetti.webp" alt=""><img class="l" src="assets/icecream.webp" alt=""></div>
-<div class="c" id="fc"><div id="closed" class="err" style="display:none"><img src="assets/icecream.webp" alt="">ปิดรับโดเนทแล้วค่ะ ขอบคุณทุกคนมากนะคะ 💗</div>
+<div class="c" id="fc"><div id="closed" class="err" style="display:none"><img src="assets/icecream.webp" alt="">ปิดรับโดเนทแล้วค่ะ<br>ขอบคุณทุกคนมากนะคะ 💗<a class="magic after" style="display:none" href="donor.html"><img src="assets/cat-mix.webp" alt=""><span>สำหรับผู้โดเนท <b>(โหวตผลงาน)</b></span><img src="assets/star-pink.webp" alt=""></a></div>
 <div id="fm"><h2><i class="no">1</i>โอนเงินมาที่บัญชีนี้</h2>
 <div class="bank slim"><span>DONATION ACCOUNT</span><b>760-9-51395-2</b><span>TTB · VICHUDA S.</span></div>
 <small class="note">* หากต้องการ upload สลิปลงแพลตฟอร์มต่าง ๆ รบกวนปิดชื่อให้ทางบ้านด้วยนะคะ *</small>
@@ -153,7 +149,7 @@ input[type="file"] {
 <div class="c" id="res"><img class="cheer" src="assets/wonbin.webp" alt=""><h1 style="font-size:1.5rem">Thank you! <img class="ic" src="assets/sparkle.webp" alt=""></h1>
 <p>บันทึกข้อมูลเรียบร้อย — เซฟ certificate ไว้ได้เลยค่ะ</p>
 <canvas id="cv" width="1080" height="1350"></canvas>
-<div class="row"><button id="sv">⬇ Save certificate</button><button class="alt" id="nw">กรอกอีกครั้ง</button><a class="btn" href="donations.html">ดูยอดโดเนทรวม 🍓</a></div></div>
+<div class="row"><button id="sv">⬇ Save certificate</button><button class="alt" id="nw">กรอกอีกครั้ง</button><a class="btn" href="donations.html">ดูยอดรวม 🍓</a></div></div>
 </div></section>
 <section class="foot z pink after-yel"><div class="w">
 <div class="scene" aria-hidden="true"><img src="assets/star-lilac.webp" alt=""><img src="assets/strawberry.webp" alt=""><img class="m" src="assets/cat.webp" alt=""><img src="assets/star-green.webp" alt=""><img src="assets/pudding.webp" alt=""></div>
@@ -161,7 +157,6 @@ input[type="file"] {
 
 <nav class="bar2" id="stepbar"><a class="btn back" id="bk" href="#project">← ย้อนกลับ</a><a class="btn" id="nx" href="#goal">ถัดไป →</a></nav>
 <script>
-/* แสดงทีละขั้น: โปรเจกต์ > เป้าหมาย > โดเนท > รับ Certificate */
 (()=>{const ids=["project","goal","form"],el=i=>document.getElementById(i);
  const labels=["ดูเป้าหมาย →","ไปโดเนท →","ส่งข้อมูล รับ Certificate 💌"];
  let last=0;document.documentElement.classList.add("steps");
@@ -178,9 +173,9 @@ input[type="file"] {
 </script>
 <div id="dg" role="alertdialog" aria-live="assertive"><div><img class="mix" src="assets/cat-mix.webp" alt=""><b>กำลังส่งข้อมูล...</b><small style="margin:6px 0 0">กรุณารอสักครู่ อย่าปิดหน้านี้นะคะ 💗</small></div></div>
 <script>
-const SHEET_URL="https://script.google.com/macros/s/AKfycbz_SwtHk1kldsRcztgwh78zjde2NInlfHqAT2TMzmefDWXqWHnbrKTq260ilXirYt8I/exec"; /* วาง Google Apps Script Web App URL ที่นี่ (ใช้ได้เมื่อโฮสต์เอง เช่น Vercel) */
+const SHEET_URL="https://script.google.com/macros/s/AKfycbz_SwtHk1kldsRcztgwh78zjde2NInlfHqAT2TMzmefDWXqWHnbrKTq260ilXirYt8I/exec";
 const END=new Date("2027-01-24T23:59:00+07:00"),$=i=>document.getElementById(i);
-if(new Date()>END){$("closed").style.display="block";$("fm").style.display="none"}
+if(new Date()>END){$("closed").style.display="block";$("fm").style.display=$("qd").style.display="none";document.querySelectorAll(".after").forEach(a=>a.style.display="")}
 const pad=n=>String(n).padStart(2,"0"),now=new Date();
 $("dt").value=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}T${pad(now.getHours())}:${pad(now.getMinutes())}`;
 let row=null,blob=null;
