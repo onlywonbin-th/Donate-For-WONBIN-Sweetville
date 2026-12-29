@@ -71,7 +71,7 @@ button:disabled{opacity:.75;cursor:wait}
 <div class="g"><div><img class="ck" src="assets/flower.webp" alt=""><b id="count">…</b>รายการโดเนท</div><div><img class="ck" src="assets/star-pink.webp" alt=""><b id="left">…</b><span id="leftLabel">วันก่อนปิดรับ</span></div></div>
 <small id="upd"></small>
 <small>ยอดอาจมีการปรับหลังตรวจสอบสลิปนะคะ</small>
-<div class="row"><a class="btn" id="give" href="index.html#form">ร่วมโดเนท 💌</a><a class="btn" id="don" href="donor.html" style="display:none;background:#fbf29a;color:#2b2125">ผู้โดเนท/โหวต 🎀</a><button id="re">รีเฟรชยอด</button></div>
+<div class="row"><a class="btn" id="give" href="index.html#form">ร่วมโดเนท 💌</a><a class="magic" id="don" style="display:none" href="donor.html"><img src="assets/cat-mix.webp" alt=""><span>สำหรับผู้โดเนท <b>(โหวตผลงาน)</b></span><img src="assets/star-pink.webp" alt=""></a><button id="re">รีเฟรชยอด</button></div>
 </div>
 </div></section>
 <section class="foot z yel after-lilac"><div class="w">
@@ -81,10 +81,10 @@ button:disabled{opacity:.75;cursor:wait}
 <nav class="bar2"><a class="btn back" href="index.html">← หน้าแรก</a><a class="btn" id="give2" href="index.html#form">ร่วมโดเนท 💌</a></nav>
 
 <script>
-const SHEET_URL="https://script.google.com/macros/s/AKfycbz_SwtHk1kldsRcztgwh78zjde2NInlfHqAT2TMzmefDWXqWHnbrKTq260ilXirYt8I/exec"; /* URL เดียวกับใน index.html ถ้าเปลี่ยนต้องแก้ทั้งสองไฟล์ */
+const SHEET_URL="https://script.google.com/macros/s/AKfycbz_SwtHk1kldsRcztgwh78zjde2NInlfHqAT2TMzmefDWXqWHnbrKTq260ilXirYt8I/exec";
 const END=new Date("2027-01-24T23:59:00+07:00"),$=i=>document.getElementById(i);
 const baht=n=>"฿"+n.toLocaleString("en-US",{minimumFractionDigits:Number.isInteger(n)?0:2,maximumFractionDigits:2});
-const GOALS=[23000,57000]; /* เป้ายอดรวมสะสมตามโปสเตอร์ Goal 1, Goal 2 */
+const GOALS=[23000,57000];
 let loaded=false;
 GOALS.forEach((g,i)=>$("goals").insertAdjacentHTML("beforeend",`<div class="goal"><p><span>Goal ${i+1} · ${baht(g)}</span><span class="st"></span></p><div class="bar" role="progressbar" aria-label="Goal ${i+1}" aria-valuemin="0" aria-valuemax="100"><div class="fill" style="width:0"></div><img src="assets/cat.webp" alt="" style="left:8%"></div></div>`));
 function goals(t){
