@@ -51,6 +51,8 @@
 
 * {
   box-sizing: border-box;
+  /* กัน iPhone ซูมเองเมื่อแตะเร็ว ๆ แต่ยังใช้สองนิ้วซูมได้ */
+  touch-action: manipulation;
 }
 body {
   margin: 0;
