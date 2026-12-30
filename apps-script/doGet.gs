@@ -63,7 +63,7 @@ function donorInfo_(rawEmail) {
     votes: votesOf_(voteRows_(book_().getSheetByName(VOTE_SHEET_NAME)), email) };
 }
 
-/** 1 อีเมล โหวตได้ 1 ผลงานต่อป้าย โหวตซ้ำ = เปลี่ยนใจ */
+/** 1 อีเมล โหวตได้ 1 ครั้งต่อป้าย ถ้าเคยโหวตแล้วจะคืนโหวตเดิมและไม่บันทึกซ้ำ */
 function castVote_(rawEmail, board, option) {
   const email = normEmail_(rawEmail);
   if (VOTE_BOARDS.indexOf(board) < 0 || !/^[a-z]$/.test(option || "")) throw new Error("โหวตไม่ถูกต้อง");
@@ -81,13 +81,16 @@ function castVote_(rawEmail, board, option) {
         '=QUERY(A:D,"select C, D, count(B) where B is not null group by C, D label count(B) \'คะแนน\'",1)');
     }
     const rows = voteRows_(sheet);
-    let at = rows.findIndex(function (r) { return normEmail_(r[1]) === email && r[2] === board; });
-    if (at < 0) at = rows.findIndex(function (r) { return r[1] === ""; });
+    const votes = votesOf_(rows, email);
+    if (votes[board]) return { ok: true, donor: true, votes: votes };
+
+    let at = rows.findIndex(function (r) { return r[1] === ""; });
     if (at < 0) at = rows.length;
     if (at >= sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), 100);
     sheet.getRange(at + 1, 1, 1, 4).setValues([[new Date(), email, board, option]]);
     SpreadsheetApp.flush();
-    return { ok: true, donor: true, votes: votesOf_(voteRows_(sheet), email) };
+    votes[board] = option;
+    return { ok: true, donor: true, votes: votes };
   } finally {
     lock.releaseLock();
   }
