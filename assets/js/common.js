@@ -47,11 +47,31 @@ function loadImage(src) {
   });
 }
 
+/* Safari บน iPhone วัดและจัดกลางข้อความไทยใน canvas ผิด จึงวัดความกว้างจาก DOM แทน */
+function textWidth(text, font) {
+  const probe = el("span", "", text);
+  probe.style.cssText = "position:absolute;visibility:hidden;white-space:pre";
+  probe.style.font = font;
+  document.body.append(probe);
+  const { width } = probe.getBoundingClientRect();
+  probe.remove();
+  return width;
+}
+
+function fillCentered(ctx, text, cx, y, maxWidth = Infinity) {
+  const width = textWidth(text, ctx.font);
+  ctx.save();
+  ctx.textAlign = "left";
+  if (width > maxWidth) ctx.fillText(text, cx - maxWidth / 2, y, maxWidth);
+  else ctx.fillText(text, cx - width / 2, y);
+  ctx.restore();
+}
+
 /* ลดขนาดฟอนต์จนข้อความกว้างไม่เกิน maxWidth */
 function fitFont(ctx, text, { size, minSize, step, maxWidth, family }) {
   const apply = () => (ctx.font = `700 ${size}px ${family}`);
   apply();
-  while (ctx.measureText(text).width > maxWidth && size > minSize) {
+  while (textWidth(text, ctx.font) > maxWidth && size > minSize) {
     size -= step;
     apply();
   }

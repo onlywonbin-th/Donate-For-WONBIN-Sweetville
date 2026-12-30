@@ -63,7 +63,7 @@ async function drawHomeCertificate(canvas, name, date) {
   const text = (value, y, font, color) => {
     ctx.font = font;
     ctx.fillStyle = color;
-    ctx.fillText(value, cx, y);
+    fillCentered(ctx, value, cx, y);
   };
 
   ctx.fillStyle = "#fffdf5";
@@ -103,7 +103,7 @@ async function drawHomeCertificate(canvas, name, date) {
     family: "Fredoka,sans-serif",
   });
   ctx.fillStyle = red;
-  ctx.fillText(name, cx, 620);
+  fillCentered(ctx, name, cx, 620, 900);
 
   ctx.fillStyle = ink;
   ctx.font = "italic 500 40px Lora,serif";
