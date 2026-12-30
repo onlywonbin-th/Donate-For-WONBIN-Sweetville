@@ -104,14 +104,13 @@ async function drawDonorCertificate(canvas, name) {
   const text = (value, y, font, color) => {
     ctx.font = font;
     ctx.fillStyle = color;
-    ctx.fillText(value, cx, y);
+    fillCentered(ctx, value, cx, y);
   };
 
   drawGingham(ctx, W, H);
   drawAwning(ctx, ink, red);
   drawPaper(ctx, W, H, ink, red);
 
-  ctx.textAlign = "center";
   text("ใบประกาศขอบคุณ", 292, "700 74px Mali,sans-serif", ink);
   text("มอบให้คุณ", 356, "600 36px Mali,sans-serif", muted);
   fitFont(ctx, name, {
@@ -122,7 +121,7 @@ async function drawDonorCertificate(canvas, name) {
     family: "Fredoka,Mali,sans-serif",
   });
   ctx.fillStyle = red;
-  ctx.fillText(name, cx, 440, 800);
+  fillCentered(ctx, name, cx, 440, 800);
   text("ที่มาช่วยเติมความหวาน ให้วันเกิดปีที่ 25", 512, "600 37px Mali,sans-serif", ink);
   text("ของวอนบินเป็นวันที่แสนพิเศษที่สุดนะคะ", 562, "600 37px Mali,sans-serif", ink);
 
