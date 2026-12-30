@@ -27,7 +27,7 @@ function createBoard(board, index) {
   const options = el("div", "opts");
   const voteButton = el("button", "vote");
   const status = el("p", "st");
-  const view = { ...board, section, screen, voteButton, status, shown: null };
+  const view = { ...board, section, screen, voteButton, status, shown: null, confirming: false };
 
   section.id = `b-${board.id}`;
   status.setAttribute("role", "status");
@@ -36,12 +36,13 @@ function createBoard(board, index) {
     button.prepend(sticker(CANDIES[i % CANDIES.length]));
     button.onclick = () => {
       selected[board.id] = option.id;
+      view.confirming = false;
       status.textContent = "";
       renderBoard(view);
     };
     return button;
   });
-  voteButton.onclick = () => submitVote(view);
+  voteButton.onclick = () => pressVote(view);
 
   options.append(...view.buttons);
   card.append(
@@ -91,11 +92,13 @@ function createComingSoon({ name }) {
   return placeholder;
 }
 
-function voteLabel(option, votedId) {
+const optionName = ({ options }, id) => options.find((option) => option.id === id)?.name;
+
+function voteLabel(view, option, votedId) {
   if (busy) return "กำลังส่งโหวต...";
+  if (votedId) return `โหวต ${optionName(view, votedId)} แล้ว 💗`;
   if (!option.clip) return "เปิดโหวตเมื่อคลิปมาแล้ว";
-  if (votedId === option.id) return `โหวต ${option.name} แล้ว 💗`;
-  return votedId ? `เปลี่ยนเป็น ${option.name}` : `โหวต ${option.name} 🗳`;
+  return view.confirming ? `ยืนยันโหวต ${option.name} ✔` : `โหวต ${option.name} 🗳`;
 }
 
 function renderBoard(view) {
@@ -114,8 +117,8 @@ function renderBoard(view) {
   }
   screen.querySelector(".stamp")?.remove();
   if (votedId === option.id) screen.append(el("div", "stamp", "โหวตแล้ว 💗"));
-  voteButton.disabled = busy || !option.clip || votedId === option.id;
-  voteButton.textContent = voteLabel(option, votedId);
+  voteButton.disabled = busy || Boolean(votedId) || !option.clip;
+  voteButton.textContent = voteLabel(view, option, votedId);
 }
 
 const boards = VOTE_BOARDS.map(createBoard);
@@ -213,9 +216,18 @@ async function submitEmail() {
   showStep(error ? 0 : CERTIFICATE_STEP);
 }
 
+/* โหวตแล้วแก้ไม่ได้ จึงให้กดยืนยันอีกครั้งก่อนส่ง */
+function pressVote(view) {
+  if (view.confirming) return submitVote(view);
+  view.confirming = true;
+  view.status.textContent = "โหวตได้ครั้งเดียว เปลี่ยนไม่ได้นะคะ กดอีกครั้งเพื่อยืนยัน";
+  renderBoard(view);
+}
+
 async function submitVote(view) {
   if (busy) return;
   busy = true;
+  view.confirming = false;
   view.status.textContent = "";
   renderBoard(view);
   try {
@@ -227,8 +239,14 @@ async function submitVote(view) {
     });
     if (!result.donor) throw new Error("not a donor");
     votes = result.votes || {};
-    burst(centerOf(view.screen), 34, 260);
-    view.status.textContent = "บันทึกโหวตแล้ว ขอบคุณนะคะ 💗 เปลี่ยนใจได้ตลอดค่ะ";
+    const savedId = votes[view.id];
+    if (savedId === selected[view.id]) {
+      burst(centerOf(view.screen), 34, 260);
+      view.status.textContent = "บันทึกโหวตแล้ว ขอบคุณนะคะ 💗";
+    } else {
+      selected[view.id] = savedId;
+      view.status.textContent = "อีเมลนี้โหวตป้ายนี้ไปแล้ว โหวตซ้ำไม่ได้นะคะ";
+    }
   } catch {
     view.status.textContent = "โหวตไม่สำเร็จ ลองใหม่อีกครั้งนะคะ";
   }
