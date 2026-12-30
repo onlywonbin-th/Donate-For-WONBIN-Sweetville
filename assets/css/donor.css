@@ -186,6 +186,14 @@ label {
 .checking .scene .bob {
   animation-duration: 0.45s;
 }
+#gift,
+#drift,
+.scene,
+.opts {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
 #drift {
   position: fixed;
   inset: 0;
